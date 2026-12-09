@@ -194,6 +194,47 @@ projects = {
   <circle cx="485" cy="245" r="4" fill="#0f172a"/>
   <text x="50" y="45" fill="#c084fc" font-family="monospace" font-size="14" font-weight="bold">CertifAI — Automated Vector Cryptoseals</text>
   <text x="50" y="68" fill="#94a3b8" font-family="sans-serif" font-size="11">Animated SMIL SVG + Dynamic Public Key Verification</text>
+</svg>''',
+
+    'pmdu-dashboard.svg': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071124"/>
+      <stop offset="100%" stop-color="#0f2347"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg9)"/>
+  <rect x="45" y="45" width="510" height="270" rx="12" fill="rgba(15,23,42,0.78)" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="65" y="70" width="145" height="65" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1"/>
+  <text x="80" y="95" fill="#93c5fd" font-family="sans-serif" font-size="11">PMDU Citizen Queue</text>
+  <text x="80" y="120" fill="#ffffff" font-family="monospace" font-size="17" font-weight="bold">98.2% SLA</text>
+  <rect x="228" y="70" width="145" height="65" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+  <text x="243" y="95" fill="#6ee7b7" font-family="sans-serif" font-size="11">Resolution Rate</text>
+  <text x="243" y="120" fill="#10b981" font-family="monospace" font-size="17" font-weight="bold">ACTIVE</text>
+  <rect x="390" y="70" width="145" height="65" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1"/>
+  <text x="405" y="95" fill="#c4b5fd" font-family="sans-serif" font-size="11">Automated Routing</text>
+  <text x="405" y="120" fill="#c4b5fd" font-family="monospace" font-size="17" font-weight="bold">REAL-TIME</text>
+  <path d="M70,270 L140,235 L210,248 L290,195 L370,215 L450,170 L530,180" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <text x="65" y="300" fill="#94a3b8" font-family="monospace" font-size="12">PMDU Analytics &amp; Grievance Monitoring Dashboard</text>
+</svg>''',
+
+    'virtual-mouse.svg': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1022"/>
+      <stop offset="100%" stop-color="#1b1538"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg10)"/>
+  <circle cx="300" cy="180" r="105" fill="none" stroke="rgba(139,92,246,0.25)" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <path d="M265,250 L265,165 M288,245 L288,120 M312,245 L312,135 M335,250 L335,160 M245,215 L265,245 L335,245 L350,200" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="288" cy="120" r="7" fill="#06b6d4"/>
+  <circle cx="312" cy="135" r="7" fill="#ec4899"/>
+  <circle cx="265" cy="165" r="5" fill="#38bdf8"/>
+  <circle cx="335" cy="160" r="5" fill="#38bdf8"/>
+  <rect x="210" y="45" width="180" height="26" rx="6" fill="#06b6d4"/>
+  <text x="223" y="62" fill="#082f49" font-family="monospace" font-size="12" font-weight="bold">GESTURE CURSOR: LOCKED</text>
+  <text x="65" y="325" fill="#a855f7" font-family="monospace" font-size="12">MediaPipe 21-Point Hand Tracking • OpenCV Touchless UI</text>
 </svg>'''
 }
 

@@ -1,327 +1,224 @@
 """
 Muhammad Salman - Executive Curriculum Vitae (CV) Generator
-Generates an ATS-compliant, ultra-clean executive 1-page PDF
-matching the exact design, typography, and sections uploaded by the user.
+Generates an executive 1-page PDF matching the current two-column
+Navy & Royal Blue CV design uploaded by the user.
 """
 
 import os
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
 from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 )
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.units import inch
+
 
 def generate_pdf(output_path):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    # Target exact 1 page with tight, clean margins
     doc = SimpleDocTemplate(
         output_path,
         pagesize=letter,
-        leftMargin=36,
-        rightMargin=36,
-        topMargin=28,
+        leftMargin=24,
+        rightMargin=24,
+        topMargin=24,
         bottomMargin=24
     )
 
     styles = getSampleStyleSheet()
 
-    # Custom styles
-    header_name = ParagraphStyle(
-        'HeaderName',
+    banner_name = ParagraphStyle(
+        'BannerName',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=20,
-        leading=22,
-        textColor=colors.HexColor('#0f172a')
+        fontSize=22,
+        leading=26,
+        textColor=colors.white
     )
-
-    header_role = ParagraphStyle(
-        'HeaderRole',
+    banner_role = ParagraphStyle(
+        'BannerRole',
+        parent=styles['Normal'],
+        fontName='Helvetica',
+        fontSize=11.5,
+        leading=15,
+        textColor=colors.HexColor('#dbeafe')
+    )
+    pill_heading = ParagraphStyle(
+        'PillHeading',
         parent=styles['Normal'],
         fontName='Helvetica-Bold',
-        fontSize=9.5,
+        fontSize=10.5,
         leading=13,
-        textColor=colors.HexColor('#3b82f6')
+        textColor=colors.white
     )
-
-    header_right = ParagraphStyle(
-        'HeaderRight',
+    sidebar_heading = ParagraphStyle(
+        'SidebarHeading',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=10.5,
+        leading=14,
+        textColor=colors.white,
+        spaceBefore=4,
+        spaceAfter=4
+    )
+    sidebar_text = ParagraphStyle(
+        'SidebarText',
         parent=styles['Normal'],
         fontName='Helvetica',
         fontSize=8.5,
         leading=12,
-        alignment=2, # Right align
+        textColor=colors.HexColor('#e2e8f0')
+    )
+    profile_text = ParagraphStyle(
+        'ProfileText',
+        parent=styles['Normal'],
+        fontName='Helvetica',
+        fontSize=8.5,
+        leading=12.5,
+        textColor=colors.HexColor('#1e293b')
+    )
+    main_bold = ParagraphStyle(
+        'MainBold',
+        parent=styles['Normal'],
+        fontName='Helvetica-Bold',
+        fontSize=9.5,
+        leading=13,
+        textColor=colors.HexColor('#0f172a')
+    )
+    main_text = ParagraphStyle(
+        'MainText',
+        parent=styles['Normal'],
+        fontName='Helvetica',
+        fontSize=8.8,
+        leading=12.5,
         textColor=colors.HexColor('#1e293b')
     )
 
-    contact_sub = ParagraphStyle(
-        'ContactSub',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=8,
-        leading=10,
-        alignment=1, # Center
-        textColor=colors.HexColor('#334155')
-    )
+    def make_pill(title_text):
+        t = Table([[Paragraph(title_text, pill_heading)]], colWidths=['100%'])
+        t.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#0339a6')),
+            ('LEFTPADDING', (0, 0), (-1, -1), 10),
+            ('RIGHTPADDING', (0, 0), (-1, -1), 10),
+            ('TOPPADDING', (0, 0), (-1, -1), 4),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+            ('ROUNDEDCORNERS', [10, 10, 10, 10]),
+        ]))
+        return t
 
-    section_heading = ParagraphStyle(
-        'SectionHeading',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=9,
-        leading=11,
-        textColor=colors.HexColor('#0f172a'),
-        spaceAfter=2
-    )
+    banner = Table([
+        [
+            [
+                Paragraph("MUHAMMAD SALMAN", banner_name),
+                Paragraph("AI ENGINEER", banner_role),
+            ]
+        ]
+    ], colWidths=[564])
+    banner.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#03227a')),
+        ('LEFTPADDING', (0, 0), (-1, -1), 18),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 18),
+        ('TOPPADDING', (0, 0), (-1, -1), 18),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 18),
+    ]))
 
-    summary_text = ParagraphStyle(
-        'SummaryText',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=7.2,
-        leading=9.8,
-        textColor=colors.HexColor('#334155'),
-        alignment=4 # Justify
-    )
+    profile_block = Table([[
+        [
+            make_pill("PROFILE"),
+            Spacer(1, 6),
+            Paragraph(
+                "AI Engineer passionate about Artificial Intelligence, emerging technologies, and innovative software solutions.<br/>"
+                "I enjoy exploring how technology can solve real-world problems and make everyday tasks smarter and more efficient. "
+                "My interests include Artificial Intelligence, Machine Learning, AI Agents, Automation, and Software Development.",
+                profile_text
+            )
+        ]
+    ]], colWidths=[214])
+    profile_block.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#f1f5f9')),
+        ('LEFTPADDING', (0, 0), (-1, -1), 12),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 12),
+        ('TOPPADDING', (0, 0), (-1, -1), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 12),
+    ]))
 
-    exp_title = ParagraphStyle(
-        'ExpTitle',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=8,
-        leading=10.5,
-        textColor=colors.HexColor('#0f172a')
-    )
+    dark_sidebar = Table([[
+        [
+            Paragraph("CONTACT", sidebar_heading),
+            Paragraph("• +92332-7768335", sidebar_text),
+            Paragraph("• https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/cv.html", sidebar_text),
+            Paragraph("• muhammadsalman779912@gmail.com", sidebar_text),
+            Spacer(1, 10),
+            Paragraph("CERTIFICATIONS", sidebar_heading),
+            Paragraph("• Python Basics Pro — ASBots", sidebar_text),
+            Paragraph("• 5G Basics: What It's All About — Huawei ICT Academy", sidebar_text),
+            Paragraph("• 5G Network Architecture and Key Technologies — Huawei ICT Academy", sidebar_text),
+            Paragraph("• Computer Network — Huawei ICT Academy", sidebar_text),
+            Paragraph("• Development and Basic Concepts of Cloud Computing — Huawei ICT Academy", sidebar_text),
+            Paragraph("• General Knowledge of Computer Networks — Huawei ICT Academy", sidebar_text),
+            Paragraph("• Network Security — Huawei ICT Academy", sidebar_text),
+            Spacer(1, 10),
+            Paragraph("PROJECT", sidebar_heading),
+            Paragraph("• AI based classroom attendance system", sidebar_text),
+            Paragraph("• Dashboard for PMDU", sidebar_text),
+            Paragraph("• Virtual Mouse", sidebar_text),
+        ]
+    ]], colWidths=[214])
+    dark_sidebar.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#031854')),
+        ('LEFTPADDING', (0, 0), (-1, -1), 12),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 12),
+        ('TOPPADDING', (0, 0), (-1, -1), 14),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 14),
+    ]))
 
-    bullet_text = ParagraphStyle(
-        'BulletText',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=7.2,
-        leading=9.5,
-        textColor=colors.HexColor('#334155'),
-        leftIndent=10
-    )
+    left_col = [profile_block, dark_sidebar]
 
-    card_title = ParagraphStyle(
-        'CardTitle',
-        parent=styles['Normal'],
-        fontName='Helvetica-Bold',
-        fontSize=7.8,
-        leading=10,
-        textColor=colors.HexColor('#2563eb')
-    )
-
-    card_body = ParagraphStyle(
-        'CardBody',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=7,
-        leading=9.2,
-        textColor=colors.HexColor('#334155')
-    )
-
-    footer_text = ParagraphStyle(
-        'FooterText',
-        parent=styles['Normal'],
-        fontName='Helvetica-Oblique',
-        fontSize=7,
-        leading=9,
-        alignment=1,
-        textColor=colors.HexColor('#64748b')
-    )
-
-    story = []
-
-    # 1. Header (Name/Role on Left, Location/Email on Right)
-    left_header = [
-        Paragraph("M SALMAN", header_name),
-        Paragraph("AI ENGINEER • PROMPT PROGRAMMER", header_role)
+    right_col = [
+        make_pill("WORK EXPERIENCE"),
+        Spacer(1, 6),
+        Paragraph("Internship in Corvit Rawalpindi : Present", main_bold),
+        Spacer(1, 4),
+        Paragraph("Work for :", main_text),
+        Paragraph("• AI, Machine Learning &amp; Computer Vision", main_text),
+        Paragraph("• Generative AI &amp; Autonomous Multi-Agents", main_text),
+        Paragraph("• Programming Languages: Python (Advanced OOP/Async), C++ (Firmware &amp; Pointers), JavaScript", main_text),
+        Paragraph("• Full-Stack Web &amp; API Architecture", main_text),
+        Paragraph("• Prompt Engineering", main_text),
+        Spacer(1, 12),
+        make_pill("EDUCATION"),
+        Spacer(1, 6),
+        Paragraph("Intermediate in Computer Science | 2024-2026", main_text),
+        Paragraph("Now,<br/>&nbsp;&nbsp;&nbsp;&nbsp;BS in Computer Science | 2026-2030", main_text),
+        Spacer(1, 12),
+        make_pill("SKILLS"),
+        Spacer(1, 6),
+        Paragraph("• AI, Machine Learning &amp; Computer Vision", main_text),
+        Paragraph("• Generative AI &amp; Autonomous Multi-Agents", main_text),
+        Paragraph("• Programming Languages: Python (Advanced OOP/Async), C++ (Firmware &amp; Pointers), JavaScript", main_text),
+        Paragraph("• Full-Stack Web &amp; API Architecture", main_text),
+        Spacer(1, 12),
+        make_pill("ACHIEVEMENTS"),
+        Spacer(1, 6),
+        Paragraph("• <b>AI &amp; Technology Enthusiast:</b> Continuously exploring Artificial Intelligence, Machine Learning, and emerging technologies to develop innovative solutions.", main_text),
+        Spacer(1, 3),
+        Paragraph("• <b>Project Development:</b> Designed and developed practical technology projects, transforming creative ideas into functional applications.", main_text),
     ]
-    right_header = [
-        Paragraph("<b>Rawalpindi / Islamabad, Pakistan</b>", header_right),
-        Paragraph("muhammadsalman779912@gmail.com", header_right)
-    ]
-    header_table = Table([[left_header, right_header]], colWidths=[320, 220])
-    header_table.setStyle(TableStyle([
+
+    body_table = Table([[left_col, right_col]], colWidths=[214, 350])
+    body_table.setStyle(TableStyle([
         ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
-        ('TOPPADDING', (0, 0), (-1, -1), 0),
         ('LEFTPADDING', (0, 0), (-1, -1), 0),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 0),
+        ('RIGHTPADDING', (0, 0), (0, 0), 0),
+        ('LEFTPADDING', (1, 0), (1, 0), 14),
+        ('RIGHTPADDING', (1, 0), (1, 0), 10),
+        ('TOPPADDING', (0, 0), (-1, -1), 0),
+        ('TOPPADDING', (1, 0), (1, 0), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
     ]))
-    story.append(header_table)
-    story.append(Spacer(1, 4))
 
-    # Contact line
-    story.append(Paragraph("0332-7768335 &nbsp;•&nbsp; muhammadsalman@gmail.com", contact_sub))
-    story.append(Spacer(1, 4))
-    story.append(HRFlowable(width="100%", thickness=0.75, color=colors.HexColor('#0f172a'), spaceAfter=5))
-
-    # 2. Professional Summary
-    story.append(Paragraph("PROFESSIONAL SUMMARY", section_heading))
-    summary_content = (
-        "Motivated and customer-focused professional, Intermediate (ICS) qualified and currently pursuing a "
-        "BS in Computer Science (BSCS), with a strong foundation in Computer Science, Mathematics, and Physics. "
-        "Brings two years of hands-on experience running an e-commerce dropshipping business, managing customer support, "
-        "digital marketing campaigns, and supplier relationships. Holds Huawei certificates in AI, 5G and Cloud Computing "
-        "and has completed an AI Advanced & Professional course at Corvit Institute of Information Technology. "
-        "Analytical and detail-oriented, with solid skills in data tracking, reporting, and problem-solving, plus strong "
-        "bilingual communication in English and Urdu. Quick to learn new systems and eager to bring proven customer service "
-        "and marketing skills to a call center and marketing development role."
-    )
-    story.append(Paragraph(summary_content, summary_text))
-    story.append(Spacer(1, 5))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#cbd5e1'), spaceAfter=4))
-
-    # 3. Work Experience
-    story.append(Paragraph("WORK EXPERIENCE", section_heading))
-    story.append(Paragraph("<b>E-Commerce Dropshipping Operator (Self-Employed)</b> • Online Retail Business — Remote • <b>2 Years</b>", exp_title))
-    story.append(Spacer(1, 2))
-    bullets = [
-        "• Provided responsive, friendly customer support via chat and email, resolving order and product inquiries to maintain high customer satisfaction and encourage repeat business.",
-        "• Planned and ran social media marketing campaigns (Facebook & Instagram) to drive website traffic, generate leads, and increase online sales.",
-        "• Built and maintained strong relationships with suppliers and vendors, negotiating pricing and coordinating timely order fulfillment.",
-        "• Tracked sales, inventory levels, and campaign performance using Google Sheets and MS Excel, using the data to make informed business decisions.",
-        "• Handled day-to-day business operations independently, developing strong self-management, organization, and problem-solving skills."
-    ]
-    for b in bullets:
-        story.append(Paragraph(b, bullet_text))
-        story.append(Spacer(1, 1.5))
-    story.append(Spacer(1, 3))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#cbd5e1'), spaceAfter=4))
-
-    # 4. Education
-    story.append(Paragraph("EDUCATION", section_heading))
-    edu_left = [
-        Paragraph("<b>Bachelor of Science in Computer Science (BSCS)</b>", card_title),
-        Paragraph("Status: Continuing / In Progress", card_body)
-    ]
-    edu_right = [
-        Paragraph("<b>Intermediate in Computer Science (ICS)</b>", card_title),
-        Paragraph("Concentration: Computer Science, Mathematics & Physics", card_body)
-    ]
-    edu_table = Table([[edu_left, edu_right]], colWidths=[270, 270])
-    edu_table.setStyle(TableStyle([
-        ('BOX', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#f8fafc')),
-        ('INNERGRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('TOPPADDING', (0, 0), (-1, -1), 3),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-        ('LEFTPADDING', (0, 0), (-1, -1), 6),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    story.append(edu_table)
-    story.append(Spacer(1, 4))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#cbd5e1'), spaceAfter=4))
-
-    # 5. Certifications & Courses
-    story.append(Paragraph("CERTIFICATIONS & COURSES", section_heading))
-    cert_left = [
-        Paragraph("<b>Huawei Certificates</b>", ParagraphStyle('SubT', parent=card_title, textColor=colors.HexColor('#1e293b'))),
-        Paragraph("• 5G Basics: What It's All About<br/>• Overview of AI<br/>• 5G Network Architecture and Key Technologies<br/>• Search and AI<br/>• Development and Basic Concepts of Cloud Computing", card_body)
-    ]
-    cert_right = [
-        Paragraph("<b>Corvit Institute of Information Technology</b>", ParagraphStyle('SubT2', parent=card_title, textColor=colors.HexColor('#1e293b'))),
-        Paragraph("• AI Advanced & Professional Course", card_body)
-    ]
-    cert_table = Table([[cert_left, cert_right]], colWidths=[270, 270])
-    cert_table.setStyle(TableStyle([
-        ('BOX', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#f8fafc')),
-        ('INNERGRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('TOPPADDING', (0, 0), (-1, -1), 3),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-        ('LEFTPADDING', (0, 0), (-1, -1), 6),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    story.append(cert_table)
-    story.append(Spacer(1, 4))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#cbd5e1'), spaceAfter=4))
-
-    # 6. Key Qualities
-    story.append(Paragraph("KEY QUALITIES", section_heading))
-    qual_left = [
-        Paragraph("<b>Strong Communicator</b>", card_title),
-        Paragraph("Clear, friendly, and patient when explaining things or resolving issues.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Problem Solver</b>", card_title),
-        Paragraph("Stays calm under pressure and finds practical solutions quickly.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Adaptable & Quick Learner</b>", card_title),
-        Paragraph("Comfortable picking up new tools, systems, and processes.", card_body)
-    ]
-    qual_right = [
-        Paragraph("<b>Team Player</b>", card_title),
-        Paragraph("Works well with suppliers, customers, and colleagues to get results.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Self-Motivated</b>", card_title),
-        Paragraph("Managed a business independently with strong discipline and ownership.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Detail-Oriented</b>", card_title),
-        Paragraph("Careful and accurate when tracking data, orders, and reports.", card_body)
-    ]
-    qual_table = Table([[qual_left, qual_right]], colWidths=[270, 270])
-    qual_table.setStyle(TableStyle([
-        ('BOX', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#f8fafc')),
-        ('INNERGRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('TOPPADDING', (0, 0), (-1, -1), 3),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-        ('LEFTPADDING', (0, 0), (-1, -1), 6),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    story.append(qual_table)
-    story.append(Spacer(1, 4))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor('#cbd5e1'), spaceAfter=4))
-
-    # 7. Skills
-    story.append(Paragraph("SKILLS", section_heading))
-    skills_left = [
-        Paragraph("<b>MS Excel & MS Word</b>", card_title),
-        Paragraph("Preparing reports, tracking sheets, and business documents with strong formatting and formula skills.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Customer Service & Support</b>", card_title),
-        Paragraph("Handling customer queries and complaints via chat/email with a friendly, solution-focused approach.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Supplier & Vendor Coordination</b>", card_title),
-        Paragraph("Negotiating pricing and coordinating with suppliers to ensure timely, reliable order fulfillment.", card_body)
-    ]
-    skills_right = [
-        Paragraph("<b>Google Sheets & Data Tracking</b>", card_title),
-        Paragraph("Monitoring sales, inventory, and campaign performance to support day-to-day decisions.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Social Media & Digital Marketing</b>", card_title),
-        Paragraph("Planning and running Facebook & Instagram campaigns to generate leads and drive online sales.", card_body),
-        Spacer(1, 2),
-        Paragraph("<b>Bilingual Communication</b>", card_title),
-        Paragraph("Fluent in English and Urdu, written and spoken, for clear customer and team communication.", card_body)
-    ]
-    skills_table = Table([[skills_left, skills_right]], colWidths=[270, 270])
-    skills_table.setStyle(TableStyle([
-        ('BOX', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#f8fafc')),
-        ('INNERGRID', (0, 0), (-1, -1), 0.5, colors.HexColor('#e2e8f0')),
-        ('TOPPADDING', (0, 0), (-1, -1), 3),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-        ('LEFTPADDING', (0, 0), (-1, -1), 6),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 6),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    story.append(skills_table)
-    story.append(Spacer(1, 5))
-
-    # Footer
-    story.append(Paragraph("Curriculum Vitae • M Salman • AI Engineer • Prompt Programmer", footer_text))
-
-    # Build document
-    doc.build(story)
+    doc.build([banner, body_table])
     print(f"CV PDF successfully generated at: {output_path}")
+
 
 if __name__ == "__main__":
     out_file = r"a:\My Portfolio\assets\docs\Muhammad_Salman_CV.pdf"

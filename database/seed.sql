@@ -19,16 +19,16 @@ INSERT INTO profile (
     availability_status, availability_badge, cv_download_url
 ) VALUES (
     'Muhammad Salman',
-    'AI Engineer • Prompt Programmer',
-    'AI Engineer | Prompt Programmer | Machine Learning | E-Commerce Data Analytics',
-    'Motivated and customer-focused AI Engineer & Prompt Programmer pursuing a BS in Computer Science (BSCS). Experienced in AI systems, prompt programming, e-commerce dropshipping, customer support, and data tracking.',
-    'Motivated and customer-focused professional, Intermediate (ICS) qualified and currently pursuing a BS in Computer Science (BSCS), with a strong foundation in Computer Science, Mathematics, and Physics. Brings two years of hands-on experience running an e-commerce dropshipping business, managing customer support, digital marketing campaigns, and supplier relationships. Holds Huawei certificates in AI, 5G and Cloud Computing and has completed an AI Advanced & Professional course at Corvit Institute of Information Technology. Analytical and detail-oriented, with solid skills in data tracking, reporting, and problem-solving, plus strong bilingual communication in English and Urdu.',
+    'AI Engineer',
+    'AI Engineer | Machine Learning & Computer Vision | Generative AI & Multi-Agents | Prompt Engineering',
+    'AI Engineer passionate about Artificial Intelligence, emerging technologies, and innovative software solutions in Machine Learning, AI Agents, Automation, and Software Development.',
+    'AI Engineer passionate about Artificial Intelligence, emerging technologies, and innovative software solutions. I enjoy exploring how technology can solve real-world problems and make everyday tasks smarter and more efficient. My focus spans Artificial Intelligence, Machine Learning & Computer Vision, Generative AI & Autonomous Multi-Agents, Prompt Engineering, and Full-Stack Web & API Architecture.',
     'assets/images/profile.jpg',
     'Rawalpindi / Islamabad, Pakistan',
-    'BS in Computer Science (BSCS) • In Progress',
-    'muhammadsalman@gmail.com',
-    '0332-7768335',
-    'Available for Opportunities • Rawalpindi / Islamabad (Remote Ready)',
+    'BS in Computer Science (2026–2030)',
+    'muhammadsalman779912@gmail.com',
+    '+92332-7768335',
+    'Available for Opportunities • Corvit Rawalpindi Intern (Present)',
     'Open',
     'assets/docs/Muhammad_Salman_CV.pdf'
 );
@@ -141,7 +141,35 @@ INSERT INTO projects (
     'https://github.com/salmankhansherani7-lang',
     'Computer Vision',
     'FACE RECOGNITION AI',
+    1, 1, 1
+),
+(
+    'Dashboard for PMDU',
+    'dashboard-for-pmdu',
+    'Interactive analytics and workflow tracking dashboard built to monitor, triage, and streamline public service requests.',
+    'Full-stack operational dashboard designed for the PMDU workflow ecosystem. Provides structured metric tracking, case status monitoring, clean tabular filtering, and real-time analytics reporting.',
+    'Web Development',
+    'assets/images/projects/pmdu-dashboard.svg',
+    'Python, JavaScript, HTML5, CSS3, REST API',
+    '#',
+    'https://github.com/salmankhansherani7-lang/pmdu-setup-',
+    'Full-Stack Dashboard',
+    'WEB DASHBOARD',
     1, 1, 2
+),
+(
+    'Virtual Mouse',
+    'virtual-mouse',
+    'Touchless computer-vision cursor controller translating real-time webcam hand gestures into OS mouse actions.',
+    'Built a real-time Computer Vision interface using OpenCV and MediaPipe hand landmarks to track fingertip coordinates, smooth cursor movement, and execute click and scroll gestures touchlessly.',
+    'AI / Machine Learning',
+    'assets/images/projects/virtual-mouse.svg',
+    'Python, OpenCV, MediaPipe, Computer Vision',
+    '#',
+    'https://github.com/salmankhansherani7-lang',
+    'Computer Vision UI',
+    'COMPUTER VISION',
+    1, 1, 3
 ),
 (
     'WhatsApp Chat NLP Analytics Suite',
@@ -231,52 +259,55 @@ INSERT INTO projects (
 -- 8. Professional Experience
 INSERT INTO experience (role_title, company_name, location, start_date, end_date, is_current, description, tech_stack, sort_order) VALUES
 (
-    'E-Commerce Dropshipping Operator (Self-Employed)',
-    'Online Retail Business',
-    'Remote',
-    '2024',
+    'AI Engineering Intern',
+    'Corvit',
+    'Rawalpindi, Pakistan',
+    '',
     'Present',
     1,
-    '• Provided responsive, friendly customer support via chat and email, resolving order and product inquiries to maintain high customer satisfaction and encourage repeat business.
-• Planned and ran social media marketing campaigns (Facebook & Instagram) to drive website traffic, generate leads, and increase online sales.
-• Built and maintained strong relationships with suppliers and vendors, negotiating pricing and coordinating timely order fulfillment.
-• Tracked sales, inventory levels, and campaign performance using Google Sheets and MS Excel, using the data to make informed business decisions.
-• Handled day-to-day business operations independently, developing strong self-management, organization, and problem-solving skills.',
-    'E-Commerce, Customer Support, Digital Marketing, Google Sheets, MS Excel, Supplier Relations',
+    '• AI, Machine Learning & Computer Vision
+• Generative AI & Autonomous Multi-Agents
+• Programming Languages: Python (Advanced OOP/Async), C++ (Firmware & Pointers), JavaScript
+• Full-Stack Web & API Architecture
+• Prompt Engineering',
+    'Python, C++, JavaScript, AI / ML, Computer Vision, Generative AI, Prompt Engineering',
     1
 );
 
 -- 9. Academic Education
 INSERT INTO education (degree_title, institution, location, start_year, end_year, grade_or_honors, description, sort_order) VALUES
 (
-    'Bachelor of Science in Computer Science (BSCS)',
-    'University Level Higher Education',
-    'Rawalpindi / Islamabad, Pakistan',
-    'Status: Continuing',
+    'BS in Computer Science',
+    'Higher Education Program',
+    'Pakistan',
+    '2026',
+    '2030',
     'In Progress',
-    'Continuing / In Progress',
-    'Pursuing BS in Computer Science with focus on Artificial Intelligence, Prompt Programming, Software Engineering, and Computing Systems.',
+    'Pursuing BS in Computer Science focusing on Artificial Intelligence, Machine Learning, AI Agents, and Software Development.',
     1
 ),
 (
-    'Intermediate in Computer Science (ICS)',
-    'Board of Intermediate & Secondary Education',
+    'Intermediate in Computer Science',
+    'Intermediate Education Board',
     'Pakistan',
+    '2024',
+    '2026',
     'Completed',
-    'ICS Qualified',
-    'Concentration: Computer Science, Mathematics & Physics',
-    'Strong foundation in Computer Science, Mathematics, and Physics with analytical and algorithmic problem-solving.',
+    'Foundational curriculum in Computer Science, Mathematics, and analytical problem-solving.',
     2
 );
 
 -- 10. Professional Certifications
 INSERT INTO certifications (title, issuer, issue_year, credential_id, credential_url, badge_color, sort_order) VALUES
-('Overview of AI', 'Huawei ICT Academy', '2026', 'ICT20261121116239', 'assets/images/certificates/overview-of-ai.jpg', 'violet', 1),
-('Search and AI', 'Huawei ICT Academy', '2026', 'ICT20261122000909', 'assets/images/certificates/search-and-ai.jpg', 'blue', 2),
-('Development and Basic Concepts of Cloud Computing', 'Huawei ICT Academy', '2026', 'ICT20261122000289', 'assets/images/certificates/cloud-computing-concepts.jpg', 'cyan', 3),
-('5G Network Architecture and Key Technologies', 'Huawei ICT Academy', '2026', 'ICT20261121000029', 'assets/images/certificates/5g-network-architecture.jpg', 'purple', 4),
-('5G Basics: What It''s All About', 'Huawei ICT Academy', '2026', 'ICT20261121000162', 'assets/images/certificates/5g-basics.jpg', 'magenta', 5),
-('AI Advanced & Professional Course', 'Corvit Institute of Information Technology', 'Certified', 'CORVIT-AI-ADV', '#', 'emerald', 6);
+('Python Basics Pro', 'ASBots', 'Verified', 'Course Completion', '#', 'emerald', 1),
+('5G Basics: What It''s All About', 'Huawei ICT Academy', '2026', 'ICT20261121000162', 'assets/images/certificates/5g-basics.jpg', 'magenta', 2),
+('5G Network Architecture and Key Technologies', 'Huawei ICT Academy', '2026', 'ICT20261121000029', 'assets/images/certificates/5g-network-architecture.jpg', 'purple', 3),
+('Development and Basic Concepts of Cloud Computing', 'Huawei ICT Academy', '2026', 'ICT20261122000289', 'assets/images/certificates/cloud-computing-concepts.jpg', 'cyan', 4),
+('Overview of AI', 'Huawei ICT Academy', '2026', 'ICT20261121116239', 'assets/images/certificates/overview-of-ai.jpg', 'violet', 5),
+('Search and AI', 'Huawei ICT Academy', '2026', 'ICT20261122000909', 'assets/images/certificates/search-and-ai.jpg', 'blue', 6),
+('Computer Network', 'Huawei ICT Academy', 'Verified', 'Course Completion', '#', 'blue', 7),
+('General Knowledge of Computer Networks', 'Huawei ICT Academy', 'Verified', 'Course Completion', '#', 'cyan', 8),
+('Network Security', 'Huawei ICT Academy', 'Verified', 'Course Completion', '#', 'violet', 9);
 
 -- 11. Services Offered
 INSERT INTO services (title, short_desc, detailed_desc, icon_name, deliverables, sort_order) VALUES
@@ -333,15 +364,15 @@ INSERT INTO services (title, short_desc, detailed_desc, icon_name, deliverables,
 INSERT INTO social_links (platform_name, platform_icon, url, sort_order) VALUES
 ('LinkedIn', 'linkedin', 'https://linkedin.com/in/muhammad-salman-ai', 1),
 ('GitHub', 'github', 'https://github.com/salmankhansherani7-lang', 2),
-('Email', 'mail', 'mailto:contact@muhammadsalman.ai', 3),
-('WhatsApp', 'message-circle', 'https://wa.me/923001234567', 4);
+('Email', 'mail', 'mailto:muhammadsalman779912@gmail.com', 3),
+('WhatsApp', 'message-circle', 'https://wa.me/923327768335', 4);
 
 -- 13. General Website Settings
 INSERT INTO site_settings (setting_key, setting_value, setting_group, description) VALUES
 ('site_name', 'Muhammad Salman | AI Engineer', 'general', 'Website title tag'),
 ('meta_description', 'Official portfolio of Muhammad Salman, AI Engineer specializing in Machine Learning, Generative AI Agents, Computer Vision, and Embedded IoT Systems.', 'seo', 'SEO Meta Description'),
 ('accent_color', '#8b5cf6', 'theme', 'Primary accent gradient color'),
-('contact_email_target', 'contact@muhammadsalman.ai', 'contact', 'Recipient address for contact form submissions'),
+('contact_email_target', 'muhammadsalman779912@gmail.com', 'contact', 'Recipient address for contact form submissions'),
 ('footer_tagline', 'Engineered with precision for intelligence, autonomy, and speed.', 'general', 'Footer quote'),
 ('enable_particles', '1', 'theme', 'Enable interactive neural network particles on hero');
 
@@ -350,13 +381,13 @@ INSERT INTO cv_sections (section_key, section_title, content_json, sort_order) V
 (
     'header',
     'Personal Header and Contact Details',
-    '{"full_name": "MUHAMMAD SALMAN", "profession": "AI ENGINEER", "specialization": "Machine Learning • Generative AI & Autonomous Agents • Computer Vision", "location": "Islamabad & Rawalpindi, Pakistan", "status": "Remote Ready • UTC+5", "phone": "+92 300 1234567", "email": "contact@muhammadsalman.ai", "website": "salman.ai", "linkedin": "in/muhammad-salman-ai", "github": "github.com/salmankhansherani7-lang"}',
+    '{"full_name": "MUHAMMAD SALMAN", "profession": "AI ENGINEER", "specialization": "AI, Machine Learning & Computer Vision • Generative AI & Multi-Agents • Prompt Engineering", "location": "Rawalpindi / Islamabad, Pakistan", "status": "Corvit Rawalpindi Intern (Present)", "phone": "+92332-7768335", "email": "muhammadsalman779912@gmail.com", "website": "https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/cv.html", "linkedin": "in/muhammad-salman-ai", "github": "github.com/salmankhansherani7-lang"}',
     1
 ),
 (
     'summary',
     'Professional Summary',
-    '{"text": "Results-driven AI Engineer with strong expertise in bridging deep neural architectures, autonomous multi-agent systems, and production web platforms. Proficient in developing high-accuracy computer vision pipelines (YOLOv8 + MediaPipe), RAG architectures with vector embeddings, and real-time edge telemetry microservices. Dedicated to engineering maintainable, scalable, and secure intelligent systems that solve real-world problems."}',
+    '{"text": "AI Engineer passionate about Artificial Intelligence, emerging technologies, and innovative software solutions. I enjoy exploring how technology can solve real-world problems and make everyday tasks smarter and more efficient. My interests include Artificial Intelligence, Machine Learning, AI Agents, Automation, and Software Development."}',
     2
 ),
 (

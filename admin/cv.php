@@ -130,7 +130,7 @@ $pdfTime = $pdfExists ? date('F j, Y, g:i a', filemtime($pdfPath)) : 'N/A';
     <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--admin-border); border-radius: 10px; padding: 1.5rem;">
       <h4 style="font-size: 1rem; color: #ffffff; margin-bottom: 0.35rem;">Automated PDF Generator</h4>
       <p style="font-size: 0.85rem; color: var(--admin-text-muted); margin-bottom: 1.25rem;">
-        Re-run the automated Python ReportLab generator to build an ATS-compliant 1-page PDF stopping strictly at Programming Languages.
+        Re-run the automated Python ReportLab generator to build an executive 1-page PDF matching your current two-column CV layout.
       </p>
 
       <form action="<?= BASE_URL ?>/admin/cv.php" method="POST">

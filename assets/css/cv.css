@@ -1,17 +1,18 @@
 /**
  * CV Stylesheet & Print Media
- * Muhammad Salman - AI Engineer
+ * Muhammad Salman - AI Engineer Portfolio
+ * Matches the Navy & Royal Blue Executive Two-Column CV Design
  */
 
 .cv-page-wrapper {
   min-height: 100vh;
-  padding: calc(var(--header-height) + 2rem) 1.5rem 5rem;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
+  padding: calc(var(--header-height, 70px) + 2rem) 1.5rem 5rem;
+  background-color: var(--bg-dark, #070b14);
+  color: var(--text-main, #e2e8f0);
 }
 
 .cv-actions-bar {
-  max-width: 850px;
+  max-width: 900px;
   margin: 0 auto 2rem;
   display: flex;
   align-items: center;
@@ -20,120 +21,299 @@
   gap: 1rem;
 }
 
+.cv-actions-bar .btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Main Document Container */
 .cv-document {
-  max-width: 850px;
+  max-width: 900px;
   margin: 0 auto;
   background: #ffffff;
   color: #0f172a;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-  padding: 3rem 3.5rem;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.45;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
 }
 
-/* Document Typography */
-.cv-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 0.85rem;
+/* Top Navy Gradient Banner */
+.cv-banner {
+  background: linear-gradient(135deg, #041d6e 0%, #032ca6 55%, #001247 100%);
+  color: #ffffff;
+  padding: 2.25rem 2.5rem 1.85rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cv-banner-dots-right {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  gap: 10px;
+  opacity: 0.75;
+}
+
+.cv-banner-dots-right span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: block;
 }
 
 .cv-header-name {
-  font-size: 1.85rem;
+  font-size: 2.25rem;
   font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.25rem;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.25rem 0;
+  text-transform: uppercase;
 }
 
 .cv-header-role {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #4f46e5;
-  letter-spacing: 0.02em;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #dbeafe;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 1.35rem 0;
 }
 
-.cv-header-meta {
-  text-align: right;
-  font-size: 0.825rem;
-  color: #475569;
-  line-height: 1.4;
+.cv-banner-bullets {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
 }
 
-.cv-contact-bar {
-  text-align: center;
-  padding: 0.5rem 0;
-  border-top: 1px solid #0f172a;
-  border-bottom: 1.5px solid #0f172a;
-  font-size: 0.825rem;
+.cv-banner-bullets span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-block;
+  opacity: 0.95;
+}
+
+/* Two-Column Grid Layout */
+.cv-body-grid {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  min-height: 760px;
+}
+
+/* Left Column */
+.cv-left-col {
+  display: flex;
+  flex-direction: column;
+  background: #021451;
+}
+
+.cv-profile-box {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  padding: 1.65rem 1.5rem 1.5rem 1.75rem;
   color: #1e293b;
-  margin-bottom: 1.5rem;
-  word-spacing: 0.1em;
 }
 
-.cv-section {
-  margin-bottom: 1.5rem;
+.cv-sidebar-dark {
+  background: linear-gradient(180deg, #031a66 0%, #021144 100%);
+  color: #f1f5f9;
+  padding: 1.75rem 1.5rem 2.25rem 1.75rem;
+  flex: 1;
 }
 
-.cv-section:last-child {
+/* Right Column */
+.cv-right-col {
+  background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+  padding: 1.65rem 2rem 2.25rem 1.85rem;
+  color: #0f172a;
+}
+
+/* Pill Headings */
+.cv-pill-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: linear-gradient(90deg, #0039a6 0%, #0a58ca 100%);
+  color: #ffffff;
+  padding: 0.38rem 1rem 0.38rem 0.75rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  box-shadow: 0 3px 10px rgba(0, 57, 166, 0.2);
+}
+
+.cv-pill-heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+.cv-pill-heading-icon svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Left Column Sidebar Headings */
+.cv-sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cv-sidebar-section {
+  margin-bottom: 1.75rem;
+}
+
+.cv-sidebar-section:last-child {
   margin-bottom: 0;
 }
 
-.cv-section-title {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: #0f172a;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid #cbd5e1;
-  padding-bottom: 0.35rem;
-  margin-bottom: 0.75rem;
-}
-
-.cv-summary-text {
+.cv-profile-text {
   font-size: 0.875rem;
-  color: #334155;
-  text-align: justify;
-  line-height: 1.6;
+  color: #1e293b;
+  line-height: 1.55;
+  margin: 0;
 }
 
-/* Competencies Grid */
-.cv-competencies-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
+/* Contact List */
+.cv-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.cv-comp-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 0.85rem;
+.cv-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  word-break: break-word;
 }
 
-.cv-comp-title {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #3730a3;
-  margin-bottom: 0.35rem;
+.cv-contact-item a {
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.cv-comp-body {
-  font-size: 0.8rem;
-  color: #334155;
+.cv-contact-item a:hover {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.cv-contact-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Lists in Dark Sidebar */
+.cv-sidebar-list {
+  list-style: disc;
+  padding-left: 1.15rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: #e2e8f0;
   line-height: 1.45;
 }
 
-.cv-footer-notice {
-  text-align: center;
-  font-size: 0.75rem;
-  color: #64748b;
-  border-top: 1px solid #e2e8f0;
-  padding-top: 0.75rem;
-  margin-top: 1.75rem;
-  font-style: italic;
+/* Right Column Sections */
+.cv-main-section {
+  margin-bottom: 1.75rem;
+}
+
+.cv-main-section:last-child {
+  margin-bottom: 0;
+}
+
+.cv-exp-headline {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.65rem;
+}
+
+.cv-sub-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.4rem;
+}
+
+.cv-main-list {
+  list-style: disc;
+  padding-left: 1.3rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.cv-edu-item {
+  font-size: 0.9rem;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
+  line-height: 1.5;
+}
+
+.cv-edu-item strong {
+  font-weight: 700;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cv-banner {
+    padding: 1.75rem 1.5rem 1.4rem;
+  }
+  .cv-header-name {
+    font-size: 1.7rem;
+  }
+  .cv-body-grid {
+    grid-template-columns: 1fr;
+  }
+  .cv-right-col {
+    padding: 1.5rem;
+  }
 }
 
 /* Print Stylesheet */
@@ -141,6 +321,8 @@
   body {
     background: #ffffff !important;
     color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .site-header,
   .site-footer,
@@ -154,13 +336,14 @@
   }
   .cv-document {
     box-shadow: none !important;
-    padding: 0 !important;
     max-width: 100% !important;
     border-radius: 0 !important;
   }
+  .cv-body-grid {
+    grid-template-columns: 38% 62% !important;
+  }
   @page {
-    size: letter;
-    margin: 0.45in;
+    size: A4;
+    margin: 0.25in;
   }
 }
-

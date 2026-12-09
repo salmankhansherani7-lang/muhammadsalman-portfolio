@@ -38,7 +38,7 @@ $education = get_education(true);
                     <h4 class="timeline-role"><?= e($exp['role_title']) ?></h4>
                     <p class="timeline-company"><?= e($exp['company_name']) ?> • <?= e($exp['location']) ?></p>
                   </div>
-                  <span class="timeline-date-chip"><?= e($exp['start_date']) ?> &ndash; <?= e($exp['end_date']) ?></span>
+                  <span class="timeline-date-chip"><?= (!empty($exp['start_date']) && $exp['start_date'] !== $exp['end_date']) ? e($exp['start_date']) . ' &ndash; ' . e($exp['end_date']) : e($exp['end_date']) ?></span>
                 </div>
                 <p class="timeline-desc"><?= nl2br(e($exp['description'])) ?></p>
                 <?php if (!empty($exp['tech_stack'])): ?>

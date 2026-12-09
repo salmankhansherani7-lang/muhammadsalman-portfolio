@@ -39,16 +39,25 @@ def test_cv_page():
     resp = opener.open(f"{BASE}/cv.php")
     assert resp.status == 200, f"Expected 200, got {resp.status}"
     html = resp.read().decode('utf-8')
-    assert "SALMAN" in html, "CV missing SALMAN"
+    assert "MUHAMMAD SALMAN" in html, "CV missing MUHAMMAD SALMAN"
     assert "AI ENGINEER" in html, "CV missing AI ENGINEER"
+    assert "PROFILE" in html, "CV missing PROFILE"
+    assert "CONTACT" in html, "CV missing CONTACT"
+    assert "muhammadsalman779912@gmail.com" in html, "CV missing updated email"
+    assert "CERTIFICATIONS" in html, "CV missing CERTIFICATIONS"
+    assert "PROJECT" in html, "CV missing PROJECT"
     assert "WORK EXPERIENCE" in html, "CV missing WORK EXPERIENCE"
+    assert "Corvit Rawalpindi" in html, "CV missing Corvit Rawalpindi"
     assert "EDUCATION" in html, "CV missing EDUCATION"
-    assert "CERTIFICATIONS & COURSES" in html, "CV missing CERTIFICATIONS & COURSES"
-    assert "KEY QUALITIES" in html, "CV missing KEY QUALITIES"
+    assert "2026-2030" in html, "CV missing BSCS 2026-2030"
     assert "SKILLS" in html, "CV missing SKILLS"
+    assert "ACHIEVEMENTS" in html, "CV missing ACHIEVEMENTS"
+    # Ensure zero traces of deleted/first CV or forbidden terms
+    assert "Dropshipping" not in html, "CV still includes deleted first CV content!"
+    assert "call center" not in html.lower(), "CV still includes deleted first CV content!"
     assert "Kaggle" not in html, "CV includes forbidden Kaggle!"
     assert "Aamir" not in html, "CV includes forbidden Aamir!"
-    print("  [PASS] CV Page verified (Updated user CV structure verified).")
+    print("  [PASS] CV Page verified (Updated new CV structure verified, old CV content absent).")
 
 def test_unauthorized_admin_access():
     print("Testing GET /admin/index.php without login ...")
@@ -150,6 +159,14 @@ def test_contact_form_submission():
     inbox_html = resp.read().decode('utf-8')
     assert "Dr. Alan Turing" in inbox_html, "Submitted message not found in Admin inbox"
     print("  [PASS] Inbound message verified inside Admin Inbox.")
+
+    # Clean up test submission so DB remains clean
+    import sqlite3, os
+    db_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'database', 'portfolio.sqlite')
+    conn = sqlite3.connect(db_path)
+    conn.execute("DELETE FROM contact_messages WHERE email = 'alan.turing@ai-foundation.org'")
+    conn.commit()
+    conn.close()
 
 if __name__ == '__main__':
     print("=" * 60)

@@ -41,7 +41,7 @@ def generate_static_pages():
           const subject = document.getElementById('contact-subject')?.value || '';
           const message = document.getElementById('contact-message')?.value || '';
           
-          const mailtoUri = `mailto:salmankhansherani7@gmail.com?subject=${encodeURIComponent('[Portfolio Inquiry] ' + subject)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\\n\\n' + message)}`;
+          const mailtoUri = `mailto:muhammadsalman779912@gmail.com?subject=${encodeURIComponent('[Portfolio Inquiry] ' + subject)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\\n\\n' + message)}`;
           
           alert('Thank you for reaching out, ' + name + '! Redirecting to your email client to send your message to Muhammad Salman.');
           window.location.href = mailtoUri;
