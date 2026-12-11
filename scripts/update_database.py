@@ -151,7 +151,8 @@ def update_db():
     cur.execute("UPDATE social_links SET url = 'mailto:muhammadsalman779912@gmail.com' WHERE platform_name = 'Email'")
     cur.execute("UPDATE social_links SET url = 'https://wa.me/923327768335' WHERE platform_name = 'WhatsApp'")
 
-    cur.execute("UPDATE site_settings SET setting_value = 'Muhammad Salman | AI Engineer' WHERE setting_key = 'site_name'")
+    cur.execute("UPDATE site_settings SET setting_value = 'Muhammad Salman | AI Engineer Portfolio' WHERE setting_key = 'site_name'")
+    cur.execute("UPDATE site_settings SET setting_value = 'Explore Muhammad Salman''s professional portfolio, AI engineering skills, machine learning projects, generative AI, autonomous agents, computer vision, and professional achievements.' WHERE setting_key = 'meta_description'")
     cur.execute("UPDATE site_settings SET setting_value = 'muhammadsalman779912@gmail.com' WHERE setting_key = 'contact_email_target'")
     cur.execute("UPDATE site_settings SET setting_value = 'muhammadsalman779912@gmail.com' WHERE setting_key = 'admin_email'")
 

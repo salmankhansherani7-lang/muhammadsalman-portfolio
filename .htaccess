@@ -14,10 +14,16 @@ Options +FollowSymLinks
   # Block direct access to database files
   RewriteRule \.(sqlite|sql|log)$ - [F,L]
 
-  # Block direct access to sensitive config
+  # Block direct access to sensitive config and environment files
   RewriteRule ^database/ - [F,L]
   RewriteRule ^scripts/ - [F,L]
+  RewriteRule ^\.env - [F,L]
 </IfModule>
+
+<FilesMatch "^\.env">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
 
 # Security Headers
 <IfModule mod_headers.c>
@@ -26,4 +32,3 @@ Options +FollowSymLinks
   Header set X-XSS-Protection "1; mode=block"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
-

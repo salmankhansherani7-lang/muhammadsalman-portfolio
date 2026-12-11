@@ -7,8 +7,62 @@
 defined('SECURE_ACCESS') or die('Direct access forbidden.');
 
 $profile = get_profile();
-$siteTitle = get_setting('site_name', 'Muhammad Salman | AI Engineer');
-$metaDesc = get_setting('meta_description', 'Official portfolio of Muhammad Salman, AI Engineer specializing in Machine Learning, Generative AI Agents, Computer Vision, and Embedded IoT.');
+$socials = get_social_links(true);
+$canonicalBase = 'https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio';
+$siteTitle = get_setting('site_name', 'Muhammad Salman | AI Engineer Portfolio');
+$metaDesc = get_setting(
+    'meta_description',
+    "Explore Muhammad Salman's professional portfolio, AI engineering skills, machine learning projects, generative AI, autonomous agents, computer vision, and professional achievements."
+);
+$sameAsLinks = [];
+foreach ($socials as $s) {
+    if (!empty($s['url']) && str_starts_with($s['url'], 'https://')) {
+        $sameAsLinks[] = $s['url'];
+    }
+}
+
+$schemaPerson = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Person',
+    'name' => $profile['full_name'],
+    'alternateName' => ['Muhammad Salman Portfolio', 'Muhammad Salman AI Engineer'],
+    'jobTitle' => $profile['profession'],
+    'description' => $metaDesc,
+    'url' => $canonicalBase . '/',
+    'image' => $canonicalBase . '/' . ltrim($profile['avatar_url'], '/'),
+    'email' => 'mailto:' . $profile['direct_email'],
+    'telephone' => $profile['direct_phone'],
+    'address' => [
+        '@type' => 'PostalAddress',
+        'addressLocality' => 'Rawalpindi / Islamabad',
+        'addressCountry' => 'PK'
+    ],
+    'knowsAbout' => [
+        'Artificial Intelligence',
+        'Machine Learning',
+        'Deep Learning',
+        'Generative AI',
+        'Autonomous AI Agents',
+        'Computer Vision',
+        'Prompt Engineering',
+        'Python',
+        'Full-Stack Web Architecture'
+    ],
+    'sameAs' => $sameAsLinks
+];
+
+$schemaWebsite = [
+    '@context' => 'https://schema.org',
+    '@type' => 'WebSite',
+    'name' => $siteTitle,
+    'alternateName' => ['Muhammad Salman Portfolio', 'Muhammad Salman AI Engineer Portfolio'],
+    'url' => $canonicalBase . '/',
+    'description' => $metaDesc,
+    'author' => [
+        '@type' => 'Person',
+        'name' => $profile['full_name']
+    ]
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -17,15 +71,28 @@ $metaDesc = get_setting('meta_description', 'Official portfolio of Muhammad Salm
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($siteTitle) ?></title>
   <meta name="description" content="<?= e($metaDesc) ?>">
+  <meta name="keywords" content="Muhammad Salman, Muhammad Salman Portfolio, Muhammad Salman AI Engineer, Muhammad Salman AI Engineer Portfolio, AI Engineer Pakistan, Machine Learning, Generative AI, Computer Vision, Autonomous Agents">
   <meta name="author" content="Muhammad Salman">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="<?= e($canonicalBase) ?>/">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<?= e($siteTitle) ?>">
   <meta property="og:title" content="<?= e($siteTitle) ?>">
   <meta property="og:description" content="<?= e($metaDesc) ?>">
-  <meta property="og:image" content="<?= asset($profile['avatar_url']) ?>">
-  <meta property="og:url" content="<?= BASE_URL ?>">
+  <meta property="og:image" content="<?= e($canonicalBase) ?>/<?= ltrim(e($profile['avatar_url']), '/') ?>">
+  <meta property="og:url" content="<?= e($canonicalBase) ?>/">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($siteTitle) ?>">
+  <meta name="twitter:description" content="<?= e($metaDesc) ?>">
+  <meta name="twitter:image" content="<?= e($canonicalBase) ?>/<?= ltrim(e($profile['avatar_url']), '/') ?>">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json"><?= json_encode($schemaPerson, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+  <script type="application/ld+json"><?= json_encode($schemaWebsite, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="<?= asset('assets/images/favicon.svg') ?>">
@@ -38,6 +105,7 @@ $metaDesc = get_setting('meta_description', 'Official portfolio of Muhammad Salm
   <!-- Stylesheets -->
   <link rel="stylesheet" href="<?= asset('assets/css/main.css') ?>">
   <link rel="stylesheet" href="<?= asset('assets/css/components.css') ?>">
+  <link rel="stylesheet" href="<?= asset('assets/css/chatbot.css') ?>">
 </head>
 <body>
 
@@ -57,7 +125,7 @@ $metaDesc = get_setting('meta_description', 'Official portfolio of Muhammad Salm
         </a>
 
         <!-- Desktop Navigation -->
-        <nav>
+        <nav aria-label="Main Navigation">
           <ul class="nav-menu">
             <li><a href="#home" class="nav-link active">Home</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
@@ -84,4 +152,3 @@ $metaDesc = get_setting('meta_description', 'Official portfolio of Muhammad Salm
         </div>
       </div>
     </header>
-

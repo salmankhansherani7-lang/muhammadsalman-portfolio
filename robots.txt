@@ -3,9 +3,10 @@ Disallow: /admin/
 Disallow: /includes/
 Disallow: /database/
 Disallow: /scripts/
+Disallow: /api/
 Allow: /
+Allow: /cv.html
 Allow: /cv.php
 Allow: /assets/
 
-Sitemap: /sitemap.xml
-
+Sitemap: https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/sitemap.xml

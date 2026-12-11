@@ -17,8 +17,14 @@ $livePortfolioCvUrl = 'https://salmankhansherani7-lang.github.io/muhammadsalman-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curriculum Vitae • Muhammad Salman | AI Engineer</title>
-  <meta name="description" content="Official Curriculum Vitae of Muhammad Salman, AI Engineer.">
+  <title>Curriculum Vitae • Muhammad Salman | AI Engineer Portfolio</title>
+  <meta name="description" content="Official Curriculum Vitae of Muhammad Salman, AI Engineer — Experience at Corvit Rawalpindi, Machine Learning, Generative AI, Autonomous Agents, and Certifications.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/cv.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Curriculum Vitae • Muhammad Salman | AI Engineer">
+  <meta property="og:description" content="Explore Muhammad Salman's Curriculum Vitae, AI Engineering experience, certifications, education, and technical projects.">
+  <meta property="og:url" content="https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/cv.html">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="<?= asset('assets/images/favicon.svg') ?>">

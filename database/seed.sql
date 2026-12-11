@@ -369,8 +369,8 @@ INSERT INTO social_links (platform_name, platform_icon, url, sort_order) VALUES
 
 -- 13. General Website Settings
 INSERT INTO site_settings (setting_key, setting_value, setting_group, description) VALUES
-('site_name', 'Muhammad Salman | AI Engineer', 'general', 'Website title tag'),
-('meta_description', 'Official portfolio of Muhammad Salman, AI Engineer specializing in Machine Learning, Generative AI Agents, Computer Vision, and Embedded IoT Systems.', 'seo', 'SEO Meta Description'),
+('site_name', 'Muhammad Salman | AI Engineer Portfolio', 'general', 'Website title tag'),
+('meta_description', 'Explore Muhammad Salman''s professional portfolio, AI engineering skills, machine learning projects, generative AI, autonomous agents, computer vision, and professional achievements.', 'seo', 'SEO Meta Description'),
 ('accent_color', '#8b5cf6', 'theme', 'Primary accent gradient color'),
 ('contact_email_target', 'muhammadsalman779912@gmail.com', 'contact', 'Recipient address for contact form submissions'),
 ('footer_tagline', 'Engineered with precision for intelligence, autonomy, and speed.', 'general', 'Footer quote'),
