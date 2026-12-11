@@ -1,0 +1,17 @@
+# Exclude server-side PHP, database, admin, and build scripts from public static Vercel CDN
+admin/
+api/
+database/
+includes/
+pages/
+scripts/
+*.php
+*.py
+*.sql
+*.sqlite
+*.log
+.htaccess
+.env
+.env.*
+compressed_photo.jpg
+README.md

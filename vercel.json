@@ -18,19 +18,19 @@
   "rewrites": [
     {
       "source": "/database/(.*)",
-      "destination": "/404"
+      "destination": "/404.html"
     },
     {
       "source": "/scripts/(.*)",
-      "destination": "/404"
+      "destination": "/404.html"
     },
     {
       "source": "/includes/(.*)",
-      "destination": "/404"
+      "destination": "/404.html"
     },
     {
       "source": "/admin/(.*)",
-      "destination": "/404"
+      "destination": "/404.html"
     }
   ],
   "headers": [
