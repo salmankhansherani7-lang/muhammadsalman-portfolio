@@ -152,9 +152,15 @@ def update_db():
     cur.execute("UPDATE social_links SET url = 'https://wa.me/923327768335' WHERE platform_name = 'WhatsApp'")
 
     cur.execute("UPDATE site_settings SET setting_value = 'Muhammad Salman | AI Engineer Portfolio' WHERE setting_key = 'site_name'")
-    cur.execute("UPDATE site_settings SET setting_value = 'Explore Muhammad Salman''s professional portfolio, AI engineering skills, machine learning projects, generative AI, autonomous agents, computer vision, and professional achievements.' WHERE setting_key = 'meta_description'")
+    cur.execute("UPDATE site_settings SET setting_value = 'Muhammad Salman — AI Developer & AI Engineer Portfolio. Explore Machine Learning Developer projects, Generative AI, Autonomous Agents, AI Automation, Computer Vision, and Python Developer expertise.' WHERE setting_key = 'meta_description'")
     cur.execute("UPDATE site_settings SET setting_value = 'muhammadsalman779912@gmail.com' WHERE setting_key = 'contact_email_target'")
     cur.execute("UPDATE site_settings SET setting_value = 'muhammadsalman779912@gmail.com' WHERE setting_key = 'admin_email'")
+    site_url_exists = cur.execute("SELECT id FROM site_settings WHERE setting_key = 'site_url'").fetchone()
+    if not site_url_exists:
+        cur.execute(
+            "INSERT INTO site_settings (setting_key, setting_value, setting_group, description) VALUES (?, ?, ?, ?)",
+            ('site_url', 'https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio', 'seo', 'Canonical public portfolio URL')
+        )
 
     # 7. Sync cv_sections for admin/cv.php
     summary_text = (

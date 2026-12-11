@@ -17,6 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 1. General Site Settings
     if ($postAction === 'save_general_settings') {
         update_setting('site_name', clean_input($_POST['site_name'] ?? ''));
+        update_setting('site_url', rtrim(clean_input($_POST['site_url'] ?? ''), '/'));
         update_setting('meta_description', clean_input($_POST['meta_description'] ?? ''));
         update_setting('footer_tagline', clean_input($_POST['footer_tagline'] ?? ''));
         update_setting('enable_particles', isset($_POST['enable_particles']) ? '1' : '0');
@@ -77,6 +78,11 @@ $socials = get_social_links(false);
       <div class="admin-form-group">
         <label for="site_name" class="admin-label">Website Title Tag *</label>
         <input type="text" id="site_name" name="site_name" class="admin-input" value="<?= e(get_setting('site_name', 'Muhammad Salman | AI Engineer')) ?>" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label for="site_url" class="admin-label">Canonical Live Domain URL (e.g. https://muhammadsalmanportfolio.com)</label>
+        <input type="url" id="site_url" name="site_url" class="admin-input" value="<?= e(get_setting('site_url', 'https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio')) ?>">
       </div>
 
       <div class="admin-form-group">

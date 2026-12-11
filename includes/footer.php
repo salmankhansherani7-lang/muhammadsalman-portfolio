@@ -302,9 +302,9 @@ $tagline = get_setting('footer_tagline', 'Engineered with precision for intellig
   </div>
 
   <!-- JavaScript Libraries & Modules -->
-  <script src="<?= asset('assets/js/network.js') ?>"></script>
-  <script src="<?= asset('assets/js/main.js') ?>"></script>
-  <script src="<?= asset('assets/js/chatbot.js') ?>"></script>
+  <script src="<?= asset('assets/js/network.js') ?>" defer></script>
+  <script src="<?= asset('assets/js/main.js') ?>" defer></script>
+  <script src="<?= asset('assets/js/chatbot.js') ?>" defer></script>
 </body>
 </html>
 

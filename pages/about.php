@@ -24,7 +24,7 @@ $profile = get_profile();
       <!-- Left: Identity Information Card (Matching Screenshot 2) -->
       <div class="glass-card about-card">
         <div class="about-card-photo-wrapper">
-          <img src="<?= asset($profile['avatar_url']) ?>" alt="<?= e($profile['full_name']) ?>" class="about-card-photo">
+          <img src="<?= asset($profile['avatar_url']) ?>" alt="<?= e($profile['full_name'] . ' — ' . $profile['profession']) ?>" class="about-card-photo" width="320" height="240" loading="lazy">
           <div class="about-card-name-overlay">
             <div class="about-card-role-title"><?= e($profile['profession']) ?></div>
             <div class="about-card-name"><?= e($profile['full_name']) ?></div>

@@ -10,21 +10,24 @@ $cvData = get_cv_data();
 $summaryData = $cvData['summary']['data'] ?? [];
 $profileSummary = $summaryData['text'] ?? "AI Engineer passionate about Artificial Intelligence, emerging technologies, and innovative software solutions.\nI enjoy exploring how technology can solve real-world problems and make everyday tasks smarter and more efficient. My interests include Artificial Intelligence, Machine Learning, AI Agents, Automation, and Software Development.";
 $pdfUrl = asset('assets/docs/Muhammad_Salman_CV.pdf');
-$livePortfolioCvUrl = 'https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/cv.html';
+$canonicalBase = rtrim(get_setting('site_url', 'https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio'), '/');
+$livePortfolioCvUrl = $canonicalBase . '/cv.html';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070a12">
   <title>Curriculum Vitae • Muhammad Salman | AI Engineer Portfolio</title>
-  <meta name="description" content="Official Curriculum Vitae of Muhammad Salman, AI Engineer — Experience at Corvit Rawalpindi, Machine Learning, Generative AI, Autonomous Agents, and Certifications.">
+  <meta name="description" content="Official Curriculum Vitae of Muhammad Salman, AI Developer and AI Engineer — Machine Learning Developer, AI Automation, Python Developer, Experience at Corvit Rawalpindi, and Certifications.">
+  <meta name="keywords" content="Muhammad Salman, AI Developer, AI Engineer, Machine Learning Developer, AI Automation, Python Developer, Portfolio, Curriculum Vitae">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/cv.html">
+  <link rel="canonical" href="<?= e($livePortfolioCvUrl) ?>">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Curriculum Vitae • Muhammad Salman | AI Engineer">
-  <meta property="og:description" content="Explore Muhammad Salman's Curriculum Vitae, AI Engineering experience, certifications, education, and technical projects.">
-  <meta property="og:url" content="https://salmankhansherani7-lang.github.io/muhammadsalman-portfolio/cv.html">
+  <meta property="og:title" content="Curriculum Vitae • Muhammad Salman | AI Engineer & AI Developer">
+  <meta property="og:description" content="Explore Muhammad Salman's Curriculum Vitae, AI Engineering & Python Developer experience, certifications, education, and technical projects.">
+  <meta property="og:url" content="<?= e($livePortfolioCvUrl) ?>">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="<?= asset('assets/images/favicon.svg') ?>">

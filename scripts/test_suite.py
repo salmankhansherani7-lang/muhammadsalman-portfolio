@@ -36,6 +36,8 @@ def test_public_homepage():
     assert "<title>Muhammad Salman | AI Engineer Portfolio</title>" in html, "Missing exact SEO title"
     assert 'rel="canonical"' in html, "Missing canonical link"
     assert 'application/ld+json' in html, "Missing Schema.org JSON-LD"
+    for kw in ['AI Developer', 'Machine Learning Developer', 'AI Automation', 'Python Developer']:
+        assert kw in html, f"Missing target SEO keyword: {kw}"
     # Check Chatbot & WhatsApp UI
     assert 'id="salman-ai-toggle"' in html, "Missing AI chatbot toggle button"
     assert 'Chat with Salman AI' in html, "Missing chatbot tooltip"

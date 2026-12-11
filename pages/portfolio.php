@@ -44,7 +44,7 @@ $filterCategories = [
         <div class="glass-card project-card" data-category="<?= e($proj['category']) ?>">
           <!-- Thumbnail with badge overlay -->
           <div class="project-thumbnail-wrapper">
-            <img src="<?= asset($proj['thumbnail_url']) ?>" alt="<?= e($proj['title']) ?>" class="project-thumbnail" loading="lazy">
+            <img src="<?= asset($proj['thumbnail_url']) ?>" alt="<?= e($proj['title']) ?> — Muhammad Salman AI Portfolio" class="project-thumbnail" width="600" height="360" loading="lazy">
             <span class="project-badge-overlay"><?= e($proj['badge_text']) ?></span>
           </div>
 

@@ -65,7 +65,7 @@ $cvUrl = !empty($profile['cv_download_url']) ? asset($profile['cv_download_url']
       <div class="hero-avatar-area">
         <div class="hero-avatar-wrapper">
           <div class="hero-avatar-inner">
-            <img src="<?= asset($profile['avatar_url']) ?>" alt="<?= e($profile['full_name']) ?>" class="hero-avatar-img">
+            <img src="<?= asset($profile['avatar_url']) ?>" alt="<?= e($profile['full_name'] . ' — ' . $profile['profession']) ?>" class="hero-avatar-img" width="304" height="304" fetchpriority="high">
           </div>
 
           <!-- Orbiting Tech Badges (Matching Screenshot 4) -->
