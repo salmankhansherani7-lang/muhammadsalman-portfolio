@@ -167,6 +167,21 @@ def update_db():
         (json.dumps({"text": summary_text}),)
     )
 
+    # 8. Remove Robotics & Embedded IoT and DevOps, Tools & Professional Skills categories
+    cur.execute("""
+        DELETE FROM skills
+        WHERE category_id IN (
+            SELECT id FROM skill_categories
+            WHERE slug IN ('robotics-iot', 'devops-tools')
+               OR name IN ('Robotics & Embedded IoT', 'DevOps, Tools & Professional Skills')
+        )
+    """)
+    cur.execute("""
+        DELETE FROM skill_categories
+        WHERE slug IN ('robotics-iot', 'devops-tools')
+           OR name IN ('Robotics & Embedded IoT', 'DevOps, Tools & Professional Skills')
+    """)
+
     header_data = {
         "full_name": "MUHAMMAD SALMAN",
         "profession": "AI ENGINEER",

@@ -47,14 +47,12 @@ INSERT INTO hero_tags (tag_label, tag_category, color_class, position_class, sor
 ('Web & Systems', 'FULL-STACK', 'tag-cyan', 'orbit-bottom-left', 3),
 ('LLMs & RAG', 'GEN-AI', 'tag-magenta', 'orbit-bottom-right', 4);
 
--- 5. Skill Categories (6 Specific Categories)
+-- 5. Skill Categories (4 Core Categories)
 INSERT INTO skill_categories (name, slug, badge_text, status_text, icon_name, sort_order) VALUES
 ('AI, Machine Learning & Deep Learning', 'ai-ml-dl', '6 Techs', 'Production Ready', 'brain', 1),
 ('Generative AI, RAG & AI Agents', 'genai-rag-agents', '6 Techs', 'Production Ready', 'sparkles', 2),
-('Robotics & Embedded IoT', 'robotics-iot', '6 Techs', 'Embedded Systems', 'cpu', 3),
-('Web Development & Software Engineering', 'web-software', '6 Techs', 'Full-Stack Architecture', 'layout', 4),
-('Programming Languages', 'programming-languages', '5 Core', 'Core Mastery', 'code', 5),
-('DevOps, Tools & Professional Skills', 'devops-tools', '6 Skills', 'CI/CD & Cloud', 'terminal', 6);
+('Web Development & Software Engineering', 'web-software', '6 Techs', 'Full-Stack Architecture', 'layout', 3),
+('Programming Languages', 'programming-languages', '5 Core', 'Core Mastery', 'code', 4);
 
 -- 6. Individual Skills
 -- Category 1: AI, Machine Learning & Deep Learning
@@ -75,40 +73,22 @@ INSERT INTO skills (category_id, name, description, proficiency_label, proficien
 (2, 'Hugging Face & Open Source', 'Model Fine-tuning, PEFT/LoRA & Quantization', 'Advanced', 86, 5),
 (2, 'n8n & Workflow Automation', 'Autonomous Webhooks, Agent Tool-Calling', 'Expert', 88, 6);
 
--- Category 3: Robotics & Embedded IoT
+-- Category 3: Web Development & Software Engineering
 INSERT INTO skills (category_id, name, description, proficiency_label, proficiency_level, sort_order) VALUES
-(3, 'Arduino & C++ Firmware', 'Embedded C++, Interrupts & Register Control', 'Firmware Pro', 90, 1),
-(3, 'ESP32 & ESP-NOW Mesh', 'Peer-to-Peer Mesh, Low-Latency Packets', 'Production', 92, 2),
-(3, 'IoT Telemetry & MQTT', 'MQTT, WebSockets, Wi-Fi Cloud Gateways', 'Expert', 88, 3),
-(3, 'Autonomous Mobile Rovers', 'Obstacle Avoidance, Ultrasonic, L298N', 'Advanced', 85, 4),
-(3, 'Sensor Fusion & Actuation', 'PIR, DHT22, LDR, Servos & Steppers', 'Mastery', 89, 5),
-(3, 'Wokwi Simulator & Circuitry', 'Hardware Emulation, Logic Prototyping', 'Expert', 91, 6);
+(3, 'Tailwind CSS & Modern UI', 'Design Systems, Glassmorphism & Responsive', 'Mastery', 95, 1),
+(3, 'JavaScript (ES6+) & DOM', 'Async/Await, Custom Web Components', 'Core Expert', 93, 2),
+(3, 'React & Node.js', 'SPA Architecture, RESTful Services', 'Production', 89, 3),
+(3, 'PHP & MySQL Architecture', 'Secure PDO, MVC Patterns, Query Tuning', 'Backend Pro', 92, 4),
+(3, 'HTML5 Semantic & Modern CSS', 'Semantic DOM, Flexbox, CSS Grid & Canvas', 'Mastery', 96, 5),
+(3, 'RESTful APIs & Microservices', 'OAuth 2.0, JWT, Rate Limiting, JSON', 'Production', 90, 6);
 
--- Category 4: Web Development & Software Engineering
+-- Category 4: Programming Languages
 INSERT INTO skills (category_id, name, description, proficiency_label, proficiency_level, sort_order) VALUES
-(4, 'Tailwind CSS & Modern UI', 'Design Systems, Glassmorphism & Responsive', 'Mastery', 95, 1),
-(4, 'JavaScript (ES6+) & DOM', 'Async/Await, Custom Web Components', 'Core Expert', 93, 2),
-(4, 'React & Node.js', 'SPA Architecture, RESTful Services', 'Production', 89, 3),
-(4, 'PHP & MySQL Architecture', 'Secure PDO, MVC Patterns, Query Tuning', 'Backend Pro', 92, 4),
-(4, 'HTML5 Semantic & Modern CSS', 'Semantic DOM, Flexbox, CSS Grid & Canvas', 'Mastery', 96, 5),
-(4, 'RESTful APIs & Microservices', 'OAuth 2.0, JWT, Rate Limiting, JSON', 'Production', 90, 6);
-
--- Category 5: Programming Languages
-INSERT INTO skills (category_id, name, description, proficiency_label, proficiency_level, sort_order) VALUES
-(5, 'Python', 'Advanced OOP, Asynchronous, Data Structures', 'Mastery', 96, 1),
-(5, 'C++ (Firmware & OOP)', 'Pointers, Memory Optimization, Classes', 'Advanced', 88, 2),
-(5, 'JavaScript', 'Modern ES2023, Event Loop, Modular Code', 'Mastery', 92, 3),
-(5, 'PHP', 'Object-Oriented PHP 8+, PDO & Security', 'Core Expert', 90, 4),
-(5, 'SQL', 'PostgreSQL, MySQL, SQLite Optimization', 'Advanced', 89, 5);
-
--- Category 6: DevOps, Tools & Professional Skills
-INSERT INTO skills (category_id, name, description, proficiency_label, proficiency_level, sort_order) VALUES
-(6, 'Git & GitHub Workflows', 'CI/CD Actions, Branching & Version Control', 'Expert', 94, 1),
-(6, 'Docker Containers', 'Microservices Packaging, Compose & Volumes', 'Production', 88, 2),
-(6, 'Linux / Bash Scripting', 'Server Hardening, Cron Jobs & Shell Scripts', 'Core Expert', 90, 3),
-(6, 'Cloud & AI Deployments', 'Cloud APIs, VPS Management, Serverless', 'Cloud Ready', 86, 4),
-(6, 'UI/UX & Figma Prototyping', 'Wireframing, High-Fidelity UI Systems', 'Advanced', 87, 5),
-(6, 'Technical Instruction & Mentorship', 'Curriculum Design, Engineering Workshops', 'Mastery', 95, 6);
+(4, 'Python', 'Advanced OOP, Asynchronous, Data Structures', 'Mastery', 96, 1),
+(4, 'C++ (Firmware & OOP)', 'Pointers, Memory Optimization, Classes', 'Advanced', 88, 2),
+(4, 'JavaScript', 'Modern ES2023, Event Loop, Modular Code', 'Mastery', 92, 3),
+(4, 'PHP', 'Object-Oriented PHP 8+, PDO & Security', 'Core Expert', 90, 4),
+(4, 'SQL', 'PostgreSQL, MySQL, SQLite Optimization', 'Advanced', 89, 5);
 
 -- 7. Portfolio Projects (Matching Screenshot & Requirements)
 INSERT INTO projects (
